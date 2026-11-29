@@ -1,3 +1,4 @@
+import { admitAnalysis } from "./analysis-admission.js";
 import { extractPublicLink, extractPublicMediaAudio, findFirstPublicUrl } from "./extract-content.js";
 import { extractSocialPublicData, extractThreadsEmbedMedia, indexedTikTokPhotoEvidence } from "./social-data.js";
 import { prepareFile, validateFile } from "./media-input.js";
@@ -50,6 +51,18 @@ const jsonContieneTesisTextual = valor => {
 export const config = { maxDuration: 300 };
 
 export default async function handler(req, res) {
+  if (req.method !== "POST") return runAnalysis(req, res);
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Cache-Control", "no-store");
+  const admission = admitAnalysis(req);
+  if (!admission.ok) {
+    res.setHeader("Retry-After", String(admission.retryAfter));
+    return res.status(429).json({error:admission.message,retry_after_seconds:admission.retryAfter});
+  }
+  try { return await runAnalysis(req, res); }
+  finally { admission.release(); }
+}
+async function runAnalysis(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
