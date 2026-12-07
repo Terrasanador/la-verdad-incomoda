@@ -133,7 +133,7 @@ function articleHtml(article) {
 <meta name="robots" content="${shouldIndex ? "index,follow,max-image-preview:large" : "noindex,follow"}">
 <meta name="google-adsense-account" content="ca-pub-3013146050600948">
 <link rel="canonical" href="${canonical}">
-${shouldIndex ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013146050600948" crossorigin="anonymous"></script>' : ""}
+${isFactCheck ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013146050600948" crossorigin="anonymous"></script>' : ""}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(article.title)}">
 <meta property="og:description" content="${esc(article.summary || article.title)}"><meta property="og:url" content="${canonical}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>

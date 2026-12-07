@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import renderArticle from "./article-render.js";
 
 const readJson = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8"));
 const base = readJson("./content.json").articles || [];
@@ -38,7 +39,7 @@ test("sitemap promotes investigated claims while guides remain clearly separate"
   const renderer = fs.readFileSync(new URL("./article-render.js", import.meta.url), "utf8");
   for (const article of published) {
     assert.match(listing, new RegExp(`/articulos/${article.slug}`), `${article.slug} is missing from the static library`);
-    assert.equal(sitemap.includes(`/articulos/${article.slug}<`), Boolean(article.verdict), `${article.slug} has wrong sitemap eligibility`);
+    assert.equal(sitemap.includes(`/articulos/${article.slug}<`), Boolean(article.verdict || (editorial.includes(article) && article.indexable === true)), `${article.slug} has wrong sitemap eligibility`);
   }
   assert.match(listing, /Verificaciones documentadas/);
   assert.match(listing, /Guías prácticas/);
@@ -124,4 +125,26 @@ test("AdSense publisher identity, crawl directives and sitemap remain consistent
     assert.ok(url.startsWith("https://www.laverdadincomoda.mx/"), "unexpected sitemap domain: " + url);
   }
   assert.ok(urls.includes("https://www.laverdadincomoda.mx/"));
+});
+
+
+test("three reviewed guides render their exercises, primary sources and crawlable canonical markup without ads", () => {
+  const home = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  for (const [slug, phrase, source] of [
+    ["como-verificar-estadisticas-virales", "1,032.60", "inegi.org.mx/contenidos/saladeprensa"],
+    ["graficas-enganosas-como-detectarlas", "5.26 %", "service-manual.ons.gov.uk"],
+    ["fuentes-independientes-replicas-misma-noticia", "una sola fuente matriz", "inegi.org.mx/contenidos/saladeprensa"]
+  ]) {
+    const path = "/articulos/" + slug;
+    let rendered = "";
+    const res = {setHeader() {}, end(body) { rendered = body; }};
+    renderArticle({url: path}, res);
+    assert.equal(res.statusCode, 200);
+    assert.ok(rendered.includes(phrase));
+    assert.ok(rendered.includes(source));
+    assert.ok(rendered.includes('name="robots" content="index,follow'));
+    assert.ok(rendered.includes('rel="canonical" href="https://www.laverdadincomoda.mx' + path + '"'));
+    assert.ok(!rendered.includes("pagead2.googlesyndication.com"));
+    assert.ok(home.includes('href="' + path + '"'));
+  }
 });
