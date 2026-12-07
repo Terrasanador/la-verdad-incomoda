@@ -6,6 +6,17 @@ const expansions = JSON.parse(fs.readFileSync(new URL("./editorial-expansions.js
 const deepening = JSON.parse(fs.readFileSync(new URL("./editorial-deepening.json", import.meta.url), "utf8"));
 const DEEPENING_UPDATED_AT = "2026-09-10T01:45:00.000Z";
 
+function expandedForPublic(article) {
+  const updatedAt = [article.updatedAt, article.publishedAt, deepening[article.slug] && DEEPENING_UPDATED_AT]
+    .filter(value => value && Number.isFinite(Date.parse(value)))
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  return {
+    ...article,
+    updatedAt,
+    content: [article.content, expansions[article.slug], deepening[article.slug]].filter(Boolean).join("\n\n")
+  };
+}
+
 const OWNER = process.env.GITHUB_OWNER || "Terrasanador";
 const REPO = process.env.GITHUB_REPO || "la-verdad-incomoda";
 const BRANCH = process.env.GITHUB_BRANCH || "main";
@@ -90,6 +101,7 @@ function normalizeArticle(input, existing = {}) {
     : clean(input.sources, 15000).split("\n").map(x => x.trim()).filter(Boolean).slice(0, 30);
 
   return {
+    ...existing,
     id: existing.id || `lvi_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     title,
     slug: requestedSlug,
@@ -101,7 +113,7 @@ function normalizeArticle(input, existing = {}) {
     sources,
     createdAt: existing.createdAt || now,
     updatedAt: now,
-    publishedAt: status === "published" ? (existing.publishedAt || now) : null
+    publishedAt: existing.publishedAt || (status === "published" ? now : null)
   };
 }
 
@@ -115,20 +127,14 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "GET") {
-      const expandedBase = (localContent.articles || []).map(article => ({
-        ...article,
-        updatedAt: deepening[article.slug] ? DEEPENING_UPDATED_AT : article.updatedAt,
-        content: [article.content, expansions[article.slug], deepening[article.slug]].filter(Boolean).join("\n\n")
-      }));
-      const expandedEditorial = (editorialContent.articles || []).map(article => ({
-        ...article,
-        updatedAt: deepening[article.slug] ? DEEPENING_UPDATED_AT : article.updatedAt,
-        content: [article.content, expansions[article.slug], deepening[article.slug]].filter(Boolean).join("\n\n")
-      }));
-      const articles = [
-        ...expandedBase.filter(article => article.status === "published"),
-        ...expandedEditorial.filter(article => article.status === "published")
-      ];
+      if (req.query?.view === "editor") {
+        if (!isAdmin(req)) return send(res, 401, { error: "Contraseña incorrecta." });
+        const { data } = await readStore();
+        return send(res, 200, { articles: data.articles });
+      }
+      const articles = [...(localContent.articles || []), ...(editorialContent.articles || [])]
+        .filter(article => article.status === "published")
+        .map(expandedForPublic);
       return send(res, 200, { articles });
     }
 

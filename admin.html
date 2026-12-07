@@ -62,7 +62,7 @@ const $=id=>document.getElementById(id); let password="", articles=[], currentId
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 function slugify(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,100)}
 async function api(method="GET",body){
- const r=await fetch("/api/content",{method,headers:{"Content-Type":"application/json","X-Admin-Password":password},body:body?JSON.stringify(body):undefined});
+ const r=await fetch(method === "GET" ? "/api/content?view=editor" : "/api/content",{method,headers:{"Content-Type":"application/json","X-Admin-Password":password},body:body?JSON.stringify(body):undefined});
  const data=await r.json().catch(()=>({}));
  if(!r.ok) throw new Error(data.error||`Error HTTP ${r.status}`); return data;
 }

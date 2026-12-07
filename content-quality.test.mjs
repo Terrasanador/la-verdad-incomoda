@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import renderArticle from "./article-render.js";
+import contentApi from "./content-api.js";
 
 const readJson = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), "utf8"));
 const base = readJson("./content.json").articles || [];
@@ -54,7 +55,7 @@ test("AdSense is limited to reviewed fact-check articles", () => {
   assert.match(articleRenderer, /pagead2\.googlesyndication\.com/);
   assert.match(articleRenderer, /ca-pub-3013146050600948/);
   assert.match(articleRenderer, /ClaimReview/);
-  assert.match(articleRenderer, /reviewedBy/);
+  assert.doesNotMatch(articleRenderer, /reviewedBy:/);
   for (const [name, html] of [["listing", listing], ["standards", standards], ["analyzer", analyzer]]) {
     assert.match(html, /google-adsense-account/, `${name} has no publisher ownership signal`);
     assert.doesNotMatch(html, /pagead2\.googlesyndication\.com/, `${name} should not load ads`);
@@ -77,8 +78,8 @@ test("publisher identity and financing are explicit without exposing a personal 
 
 test("fact-check metadata identifies editorial responsibility and valid chronology", () => {
   const renderer = fs.readFileSync(new URL("./article-render.js", import.meta.url), "utf8");
-  assert.match(renderer, /Investigación y revisión:/);
-  assert.match(renderer, /Revisión humana/);
+  assert.match(renderer, /Responsabilidad editorial:/);
+  assert.doesNotMatch(renderer, /<small>Revisión humana<\/small>/);
   assert.match(renderer, /"@type": "Organization", name: editorialTeam/);
   assert.match(renderer, /wordCount:/);
   assert.match(renderer, /newestDate\(article\.updatedAt, article\.publishedAt/);
@@ -147,4 +148,53 @@ test("three reviewed guides render their exercises, primary sources and crawlabl
     assert.ok(!rendered.includes("pagead2.googlesyndication.com"));
     assert.ok(home.includes('href="' + path + '"'));
   }
+});
+
+function mockResponse() {
+  return {setHeader(){}, end(body){this.body = body;}, get value(){return JSON.parse(this.body);}};
+}
+
+test("public API keeps actual article revision dates and published content only", async () => {
+  const res = mockResponse();
+  await contentApi({method: "GET", query: {}, headers: {}}, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.value.articles.length, published.length);
+  for (const slug of ["parcial-conanp-16-2-pesos-por-hectarea-presupuesto-2027", "como-verificar-estadisticas-virales"]) {
+    const article = res.value.articles.find(a => a.slug === slug);
+    assert.match(article.updatedAt, /^2026-12-07/);
+    assert.ok(Date.parse(article.updatedAt) >= Date.parse(article.publishedAt));
+  }
+});
+
+test("editor reads raw records after normal authentication and saving retains verdict and source metadata", async t => {
+  const previousPassword = process.env.ADMIN_PASSWORD;
+  const previousToken = process.env.GITHUB_CONTENT_TOKEN;
+  process.env.ADMIN_PASSWORD = "test-only";
+  process.env.GITHUB_CONTENT_TOKEN = "mock-only";
+  t.after(() => {
+    if (previousPassword === undefined) delete process.env.ADMIN_PASSWORD; else process.env.ADMIN_PASSWORD = previousPassword;
+    if (previousToken === undefined) delete process.env.GITHUB_CONTENT_TOKEN; else process.env.GITHUB_CONTENT_TOKEN = previousToken;
+  });
+  const denied = mockResponse();
+  await contentApi({method: "GET", query: {view: "editor"}, headers: {}}, denied);
+  assert.equal(denied.statusCode, 401);
+  const record = {id:"test",title:"Prueba",slug:"prueba",content:"Texto base",summary:"Resumen",status:"draft",verdict:"PARCIAL",claim:"Afirmación",indexable:true,socialSummary:"Resumen social"};
+  const headers = {"x-admin-password":"test-only"};
+  let stored;
+  t.mock.method(globalThis, "fetch", async (_url, request) => {
+    if (request?.method === "PUT") {
+      stored = JSON.parse(Buffer.from(JSON.parse(request.body).content, "base64").toString("utf8")).articles[0];
+      return Response.json({});
+    }
+    return Response.json({sha:"test-sha",content:Buffer.from(JSON.stringify({articles:[record]})).toString("base64")});
+  });
+  const editor = mockResponse();
+  await contentApi({method:"GET",query:{view:"editor"},headers},editor);
+  assert.equal(editor.statusCode, 200);
+  assert.deepEqual(editor.value.articles,[record]);
+  const save = mockResponse();
+  await contentApi({method:"PUT",headers,body:{...record,title:"Título corregido"}},save);
+  assert.equal(save.statusCode,200);
+  assert.equal(stored.title,"Título corregido");
+  for (const key of ["verdict","claim","indexable","socialSummary"]) assert.equal(stored[key],record[key]);
 });

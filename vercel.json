@@ -55,6 +55,13 @@
       }
     },
     {
+      "src": "/index\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
       "src": "/ads\\.txt",
       "dest": "/ads.txt"
     },

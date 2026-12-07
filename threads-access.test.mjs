@@ -254,9 +254,8 @@ test('Recovered Threads description overrides an erroneous model access failure'
   assert.equal(res.code,200);assert.equal(res.value.estado,'analizado');assert.notEqual(res.value.analizado,false);
   assert.equal(res.value.extraccion_enlace.conector_multiplataforma.consultas_exitosas,1);
 }));
-test('Both frontends persist cooldown, suppress repeat fetch and do not count failure as success',async()=>{
-  const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
-  assert.equal(html,fs.readFileSync(new URL('./index-final.html',import.meta.url),'utf8'));
+for (const name of ['index.html','index-final.html']) test(`${name} persists cooldown, suppresses repeat fetch and does not count failure as success`,async()=>{
+  const html=fs.readFileSync(new URL('./'+name,import.meta.url),'utf8');
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if(!/application\/ld\+json/i.test(match[1])) new vm.Script(match[2]);
   }
@@ -268,7 +267,8 @@ test('Both frontends persist cooldown, suppress repeat fetch and do not count fa
     startProgress(){},endProgress(){},render(){},renderError(message){throw new Error(message);},
     renderBlocked(data){blocked++;assert(data.retry_after_seconds>0);},trackUsage(name){events.push(name);},
     sessionStorage:{setItem(k,v){saved[k]=v;}},
-    fetch:async()=>{calls++;return Response.json({estado:'sin_acceso',analizado:false,retry_after_seconds:120});}
+    scheduleAnalysisRetry(){},clearAnalysisState(){},
+    requestAnalysis:async()=>{calls++;const response=Response.json({estado:'sin_acceso',analizado:false,retry_after_seconds:120});return {response,raw:await response.text()};}
   });
   vm.runInContext(source,context);
   await context.analyze();assert.equal(calls,1);assert.equal(context.analyzeButton.disabled,false);
