@@ -1077,7 +1077,7 @@ ${texto}${bloqueExtraccion}`
     if (remainingMs < 15000) return res.status(504).json({error:'La recuperación agotó el tiempo disponible; no se emitió un veredicto.'});
     const openAITimer = setTimeout(() => openAIController.abort(), Math.min(240000, remainingMs));
     const openAIRequestBody = JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       reasoning: { effort: modo === "profundo" ? "high" : "low" },
       text: {
         verbosity: "low",
