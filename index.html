@@ -11,6 +11,7 @@
     gtag("js", new Date());
     gtag("config", "G-VJ6ECPYJVJ", {
       send_page_view: false,
+      page_location: window.location.origin + window.location.pathname,
       cookie_domain: "auto",
       cookie_flags: "SameSite=None;Secure",
       transport_type: "beacon"
@@ -19,8 +20,8 @@
     // Una sola vista por carga real de página.
     gtag("event", "page_view", {
       page_title: document.title,
-      page_location: window.location.href,
-      page_path: window.location.pathname + window.location.search,
+      page_location: window.location.origin + window.location.pathname,
+      page_path: window.location.pathname,
       send_to: "G-VJ6ECPYJVJ"
     });
 
@@ -38,6 +39,7 @@
   <!-- LVI-VOICE-RESULT-FIXED-V3 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin" />
   <meta name="description" content="La Verdad Incómoda: inteligencia artificial y evidencia digital para evaluar la credibilidad de información pública." />
   <meta name="google-site-verification" content="P4oNwMGIVTWvjSFaru4SvY2g75APX2bZn33WCUr3JyM" />
   <link rel="canonical" href="https://www.laverdadincomoda.mx/" />
@@ -313,6 +315,7 @@
       #analizador .mode small{font-size:11px;line-height:1.2}
       #analizador .analyze{min-height:54px}
     }
+    .evidence-link{color:#a8d4ff;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
   </style>
 
 </head><body><header>
@@ -328,7 +331,8 @@
     <h2>¿Qué quieres verificar?</h2>
     <p class="workspace-intro">Primero escribe qué necesitas investigar. Después puedes añadir hasta 10 imágenes como evidencia para compararlas.</p>
 
-    <textarea id="newsInput" placeholder="Escribe qué necesitas investigar. Ejemplo: ¿Es verdadera esta afirmación? ¿Qué fuentes la respaldan y hay indicios verificables de difusión coordinada?"></textarea>
+    <textarea id="newsInput" aria-label="Afirmación, pregunta o enlace para verificar" aria-describedby="inputPrivacyNote" placeholder="Escribe qué necesitas investigar. Ejemplo: ¿Es verdadera esta afirmación? ¿Qué fuentes la respaldan y hay indicios verificables de difusión coordinada?"></textarea>
+    <p id="inputPrivacyNote" style="font-size:12px;color:var(--muted);line-height:1.4;margin:6px 0">No incluyas contraseñas ni datos privados innecesarios. <a href="/privacidad.html">Cómo se procesa tu consulta</a>.</p>
     <div class="mode-row">
       <button class="mode active" type="button" data-mode="rapido"><strong>⚡ Análisis rápido</strong><small>Evaluación breve con fuentes.</small></button>
       <button class="mode" type="button" data-mode="profundo"><strong>🔎 Investigación profunda</strong><small>Mayor contraste y detalle.</small></button>
@@ -366,6 +370,7 @@
   </section>
 
   <section class="result" id="result" aria-live="polite"></section>
+  <noscript><p style="margin:14px 0">El detector requiere JavaScript. Aun sin activarlo, puedes leer las <a href="/articles.html">investigaciones documentadas</a>, los ejercicios y la <a href="/metodologia.html">metodología de comprobación</a>.</p></noscript>
 
   <div class="quick-how"><span>💬 Pregunta</span><span>🌐 Pega un enlace</span><span>📷 Imagen</span><span>🎧 Audio</span><span>📄 Documento</span></div>
   <div class="mission-strip"><strong>LA VERDAD ES NUESTRO BIEN MÁS VALIOSO</strong><span>Porque sin información confiable no hay decisiones libres. Investigamos mentiras, noticias falsas, desinformación y amplificación sincronizada de narrativas con evidencia verificable.</span></div>
@@ -375,9 +380,15 @@
     <button class="whatsapp-share" id="heroWhatsAppButton" type="button">🟢 COMPARTIR POR WHATSAPP</button>
   </div>
   <button class="how-trigger" id="openHowModal" type="button"><strong>¿Cómo funciona?</strong><small>Ver explicación y ejemplo →</small></button>
-  <section class="editorial-home"><h2>Investigaciones originales</h2><p>Lee primero cómo se comprobaron estas afirmaciones recientes. Cada artículo presenta la pregunta central, los documentos consultados, el contexto y lo que todavía no puede concluirse.</p><div class="editorial-grid"><a class="editorial-card" href="/articulos/falso-recorte-cancelacion-jovenes-construyendo-futuro-2027"><strong>FALSO: Jóvenes Construyendo el Futuro no fue cancelado ni recortado nominalmente</strong><small>PEF 2027 publicado: 117.1 millones de pesos nominales más que en 2026, aunque menos que el proyecto inicial.</small></a><a class="editorial-card" href="/articulos/falso-reforma-nacionalidad-unica-quita-nacionalidad-voto-binacionales"><strong>FALSO: la reforma no quita nacionalidad ni voto a binacionales</strong><small>Desde 2028 condicionará solo candidaturas a Presidencia, gubernaturas y Jefatura de Gobierno de CDMX.</small></a><a class="editorial-card" href="/articulos/falso-ley-antimemes-carcel-satira-politica-dos-reformas"><strong>FALSO: no hay una sola ley que encarcele por memes políticos</strong><small>Dos reformas distintas fueron agrupadas bajo la etiqueta “Ley Antimemes”; ninguna prohíbe expresamente la sátira.</small></a><a class="editorial-card" href="/articulos/falso-22-millones-empleos-creados-mexico-2026"><strong>FALSO: 22.8 millones registrados no son empleos creados</strong><small>El IMSS reportó 281,397 puestos creados en 2026 hasta agosto; algunos encabezados transformaron el total acumulado en creación.</small></a><a class="editorial-card" href="/articulos/cierto-mexico-segundo-crecimiento-trimestral-g20-2026"><strong>CIERTO: México fue segundo del G20 en crecimiento trimestral</strong><small>El PIB avanzó 1.4% en el segundo trimestre; el puesto no corresponde a la comparación anual.</small></a><a class="editorial-card" href="/articulos/no-verificable-infografia-votomx-gubernaturas-2027"><strong>NO VERIFICABLE: la repetición de una gráfica no autentica la encuesta</strong><small>No localizamos el informe original, cuestionario ni documentación suficiente para auditar la medición atribuida a VotoMx.</small></a><a class="editorial-card" href="/articulos/enganoso-millon-trabajadores-plataformas-seguridad-social-integral-2026"><strong>ENGAÑOSO: un millón de registros no son un millón de personas con cobertura integral</strong><small>La suma semestral repite registros mensuales; en agosto, 199,454 trabajadores accedieron a todos los seguros del IMSS.</small></a><a class="editorial-card" href="/articulos/cierto-41-4-por-ciento-hogares-programas-gobierno-2025"><strong>CIERTO: 41.4% de los hogares recibió ingresos de programas</strong><small>Incluye programas federales o estatales y cuenta hogares, no personas beneficiarias.</small></a><a class="editorial-card" href="/articulos/enganoso-cobertura-salud-86-6-afiliacion-2025"><strong>ENGAÑOSO: 86.6% no prueba un aumento comparable en cobertura</strong><small>El indicador amplio de acceso de 2025 no se puede comparar con la afiliación de 2020; esa afiliación bajó a 72.5%.</small></a><a class="editorial-card" href="/articulos/falso-estados-unidos-robo-petroleo-ductos-demanda-mexico-cij"><strong>FALSO: no hubo robo de petróleo por ductos ni demanda por 15,000 millones</strong><small>La Corte no registra el caso; la conferencia y los decomisos citados no respaldan la historia viral.</small></a><a class="editorial-card" href="/articulos/falso-pemex-no-necesitaria-apoyo-hacienda-2027"><strong>FALSO: Pemex aún requiere apoyo de Hacienda en 2027</strong><small>El paquete económico propone una transferencia federal de 81,100 millones de pesos; el apoyo disminuye, pero no desaparece.</small></a><a class="editorial-card" href="/articulos/falso-alerta-celular-nacional-debuto-simulacro-2026"><strong>FALSO: la alerta nacional por celular no debutó en 2026</strong><small>La SSPC anunció el primer alertamiento para el simulacro de 2025; el ejercicio de 2026 fue el primero celebrado en sábado.</small></a><a class="editorial-card" href="/articulos/parcial-59-millones-litros-presunto-huachicol-guanajuato"><strong>PARCIAL: 59 millones de litros asegurados en Guanajuato</strong><small>El volumen es aproximado y todavía faltan peritajes sobre la procedencia y legalidad del producto.</small></a><a class="editorial-card" href="/articulos/falso-morena-duplico-deuda-siete-anos-proyeccion-2027"><strong>FALSA: la deuda no se duplicó en siete años</strong><small>La cifra de 21.66 billones es una proyección para 2027; el saldo observado en julio de 2026 era de 19.22 billones.</small></a><a class="editorial-card" href="/articulos/parcial-conanp-16-2-pesos-por-hectarea-presupuesto-2027"><strong>PARCIAL: el presupuesto 2027 de la Conanp, de 16.2 a 18.16 pesos por hectárea</strong><small>16.2 en la propuesta de septiembre; 18.16 según el dictamen de la Cámara. Son promedios, no asignaciones por hectárea.</small></a></div><div class="editorial-actions"><a href="#analizador">Usar el analizador</a><a href="/articles.html">Ver 23 verificaciones y 20 guías</a><a href="/metodologia.html">Conocer la metodología</a><a href="/preguntas-frecuentes.html">Preguntas frecuentes</a></div></section>
+  <section class="editorial-home"><h2>Investigaciones originales</h2><p>Consulta cómo se comprobaron estas afirmaciones documentadas. Cada artículo presenta la pregunta central, los documentos consultados, el contexto y lo que todavía no puede concluirse.</p><div class="editorial-grid"><a class="editorial-card" href="/articulos/falso-recorte-cancelacion-jovenes-construyendo-futuro-2027"><strong>FALSO: Jóvenes Construyendo el Futuro no fue cancelado ni recortado nominalmente</strong><small>PEF 2027 publicado: 117.1 millones de pesos nominales más que en 2026, aunque menos que el proyecto inicial.</small></a><a class="editorial-card" href="/articulos/falso-reforma-nacionalidad-unica-quita-nacionalidad-voto-binacionales"><strong>FALSO: la reforma no quita nacionalidad ni voto a binacionales</strong><small>Desde 2028 condicionará solo candidaturas a Presidencia, gubernaturas y Jefatura de Gobierno de CDMX.</small></a><a class="editorial-card" href="/articulos/falso-ley-antimemes-carcel-satira-politica-dos-reformas"><strong>FALSO: no hay una sola ley que encarcele por memes políticos</strong><small>Dos reformas distintas fueron agrupadas bajo la etiqueta “Ley Antimemes”; ninguna prohíbe expresamente la sátira.</small></a><a class="editorial-card" href="/articulos/falso-22-millones-empleos-creados-mexico-2026"><strong>FALSO: 22.8 millones registrados no son empleos creados</strong><small>El IMSS reportó 281,397 puestos creados en 2026 hasta agosto; algunos encabezados transformaron el total acumulado en creación.</small></a><a class="editorial-card" href="/articulos/cierto-mexico-segundo-crecimiento-trimestral-g20-2026"><strong>CIERTO: México fue segundo del G20 en crecimiento trimestral</strong><small>El PIB avanzó 1.4% en el segundo trimestre; el puesto no corresponde a la comparación anual.</small></a><a class="editorial-card" href="/articulos/no-verificable-infografia-votomx-gubernaturas-2027"><strong>NO VERIFICABLE: la repetición de una gráfica no autentica la encuesta</strong><small>No localizamos el informe original, cuestionario ni documentación suficiente para auditar la medición atribuida a VotoMx.</small></a><a class="editorial-card" href="/articulos/enganoso-millon-trabajadores-plataformas-seguridad-social-integral-2026"><strong>ENGAÑOSO: un millón de registros no son un millón de personas con cobertura integral</strong><small>La suma semestral repite registros mensuales; en agosto, 199,454 trabajadores accedieron a todos los seguros del IMSS.</small></a><a class="editorial-card" href="/articulos/cierto-41-4-por-ciento-hogares-programas-gobierno-2025"><strong>CIERTO: 41.4% de los hogares recibió ingresos de programas</strong><small>Incluye programas federales o estatales y cuenta hogares, no personas beneficiarias.</small></a><a class="editorial-card" href="/articulos/enganoso-cobertura-salud-86-6-afiliacion-2025"><strong>ENGAÑOSO: 86.6% no prueba un aumento comparable en cobertura</strong><small>El indicador amplio de acceso de 2025 no se puede comparar con la afiliación de 2020; esa afiliación bajó a 72.5%.</small></a><a class="editorial-card" href="/articulos/falso-estados-unidos-robo-petroleo-ductos-demanda-mexico-cij"><strong>FALSO: no hubo robo de petróleo por ductos ni demanda por 15,000 millones</strong><small>La Corte no registra el caso; la conferencia y los decomisos citados no respaldan la historia viral.</small></a><a class="editorial-card" href="/articulos/falso-pemex-no-necesitaria-apoyo-hacienda-2027"><strong>FALSO: Pemex aún requiere apoyo de Hacienda en 2027</strong><small>El paquete económico propone una transferencia federal de 81,100 millones de pesos; el apoyo disminuye, pero no desaparece.</small></a><a class="editorial-card" href="/articulos/falso-alerta-celular-nacional-debuto-simulacro-2026"><strong>FALSO: la alerta nacional por celular no debutó en 2026</strong><small>La SSPC anunció el primer alertamiento para el simulacro de 2025; el ejercicio de 2026 fue el primero celebrado en sábado.</small></a><a class="editorial-card" href="/articulos/parcial-59-millones-litros-presunto-huachicol-guanajuato"><strong>PARCIAL: 59 millones de litros asegurados en Guanajuato</strong><small>El volumen es aproximado y todavía faltan peritajes sobre la procedencia y legalidad del producto.</small></a><a class="editorial-card" href="/articulos/falso-morena-duplico-deuda-siete-anos-proyeccion-2027"><strong>FALSA: la deuda no se duplicó en siete años</strong><small>La cifra de 21.66 billones es una proyección para 2027; el saldo observado en julio de 2026 era de 19.22 billones.</small></a><a class="editorial-card" href="/articulos/parcial-conanp-16-2-pesos-por-hectarea-presupuesto-2027"><strong>PARCIAL: el presupuesto 2027 de la Conanp, de 16.2 a 18.16 pesos por hectárea</strong><small>16.2 en la propuesta de septiembre; 18.16 según el dictamen de la Cámara. Son promedios, no asignaciones por hectárea.</small></a></div><div class="editorial-actions"><a href="#analizador">Usar el analizador</a><a href="/articles.html">Ver 23 verificaciones y 20 guías</a><a href="/metodologia.html">Conocer la metodología</a><a href="/preguntas-frecuentes.html">Preguntas frecuentes</a></div></section>
 
   <section class="editorial-home" aria-labelledby="talleres-verificacion"><h2 id="talleres-verificacion">Comprueba la evidencia tú mismo</h2><p>Tres guías con ejercicios paso a paso. Puedes leerlas sin usar el detector ni crear una cuenta.</p><ul style="margin:12px 0 0;padding-left:22px;line-height:1.65"><li><a href="/articulos/como-verificar-estadisticas-virales">Comprueba si bajaron los precios o solo la inflación</a></li><li><a href="/articulos/graficas-enganosas-como-detectarlas">Rehaz una gráfica cuyo eje exagera la diferencia</a></li><li><a href="/articulos/fuentes-independientes-replicas-misma-noticia">Rastrea qué enlaces repiten la misma fuente</a></li></ul></section>
+  <section class="editorial-home" aria-labelledby="caso-demostrado">
+    <h2 id="caso-demostrado">Una verificación que puedes reproducir</h2>
+    <p><strong>Afirmación de prueba:</strong> «México está en Europa». <strong>Resultado del detector, 13 de diciembre de 2026:</strong> FALSA. El análisis identificó a México en América del Norte y citó al INEGI. Esta prueba documenta el funcionamiento con una afirmación sencilla; no mide la precisión general del sistema.</p>
+    <p><strong>Compruébalo tú mismo:</strong> abre la <a href="https://cuentame.inegi.org.mx/explora/geografia/ubicacion/">ficha geográfica del INEGI</a> y localiza el territorio en el mapa. Contrasta también su <a href="https://cuentame.inegi.org.mx/explora/geografia/division_territorial/">división territorial</a>. Ambos recursos pertenecen al mismo organismo; no se cuentan como corroboraciones independientes. No hace falta ejecutar el detector para seguir esta comprobación.</p>
+    <p>El resultado contradice la afirmación geográfica; no demuestra que quien la escribió haya querido engañar. Las estimaciones de credibilidad y confianza del analizador son orientativas, no probabilidades calibradas de verdad o mentira.</p>
+  </section>
   <section class="editorial-home" aria-labelledby="comparador-cifras">
     <h2 id="comparador-cifras">Comprueba un cambio porcentual sin inteligencia artificial</h2>
     <p>Cuando un titular compara dos porcentajes, comprueba si confunde puntos porcentuales con variación relativa. Introduce los valores inicial y final de un mismo indicador. La herramienta calcula ambas medidas en tu dispositivo, sin enviar datos ni consumir créditos de IA.</p>
@@ -896,6 +907,24 @@
     }
   }
 
+  // Las citas del modelo se muestran como enlaces; nunca se interpreta HTML de la respuesta.
+  function evidenceText(value) {
+    const text = String(value ?? "");
+    const pattern = /\[([^\]\r\n]+)\]\((https?:\/\/[^\s<>]+?)\)/gi;
+    let result = "", previous = 0;
+    for (const match of text.matchAll(pattern)) {
+      result += esc(text.slice(previous, match.index));
+      const url = safeUrl(match[2]);
+      if (url) {
+        result += '<a class="evidence-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(url) + '">' + esc(match[1]) + '</a>';
+      } else {
+        result += esc(match[0]);
+      }
+      previous = match.index + match[0].length;
+    }
+    return result + esc(text.slice(previous));
+  }
+
   function bytes(size) {
     if (!size) return "Tamaño desconocido";
 
@@ -1099,7 +1128,7 @@ async function sampleVideoFrames(file) {
 
     return `
       <ul>
-        ${values.map(item => `<li>${esc(item)}</li>`).join("")}
+        ${values.map(item => `<li>${evidenceText(item)}</li>`).join("")}
       </ul>
     `;
   }
@@ -1112,7 +1141,7 @@ async function sampleVideoFrames(file) {
     return `
       <article class="card ${full ? "full" : ""}">
         <h3>${esc(title)}</h3>
-        <p>${esc(value)}</p>
+        <p>${evidenceText(value)}</p>
       </article>
     `;
   }
@@ -1208,6 +1237,7 @@ async function sampleVideoFrames(file) {
       return result.innerText.trim();
     }
 
+    if (data.estado === "sin_acceso" || data.analizado === false) return result.innerText.trim();
     const isProfileAudit = data?.tipo_resultado === "auditoria_de_publicaciones";
     const finalVerdict = String(
       data.veredicto_final || data.veredicto || "NO VERIFICABLE"
@@ -1342,7 +1372,7 @@ async function sampleVideoFrames(file) {
   }
 
   function socialSummary(data = lastAnalysisData) {
-    if (!data || typeof data !== "object") return "";
+    if (!data || typeof data !== "object" || data.estado === "sin_acceso" || data.analizado === false || data.compartir_habilitado === false) return "";
     const profileAudit = data.tipo_resultado === "auditoria_de_publicaciones";
     const verdict = String(data.veredicto_final || data.veredicto || "NO VERIFICABLE").trim();
     const rawClaim = copyReadyText(String(data.afirmacion_principal || "").trim());
@@ -1397,16 +1427,24 @@ async function sampleVideoFrames(file) {
   function renderSources(sources) {
     if (!Array.isArray(sources) || !sources.length) return "";
 
-    const validSources = sources.filter(source =>
-      source && (source.url || source.titulo)
-    ).slice(0, 5);
+    const seen = new Set();
+    const validSources = sources.filter(source => {
+      if (!source || typeof source !== "object") return false;
+      const url = safeUrl(source.url);
+      const title = String(source.titulo || source.title || "").trim();
+      if (!url && !title) return false;
+      const key = url || title;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 
     if (!validSources.length) return "";
 
     return `
       <article class="card full">
-        <h3>Fuentes consultadas</h3>
-
+        <h3>Fuentes consultadas (${validSources.length})</h3>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 10px">Abre cada documento para comprobar la evidencia. Las páginas de una misma fuente matriz no constituyen corroboraciones independientes.</p>
         <div class="sources">
           ${validSources.map(source => {
             const url = safeUrl(source.url);
@@ -1659,7 +1697,7 @@ async function sampleVideoFrames(file) {
         </div>
         ${
           explanation
-            ? `<p class="final-explanation">${esc(explanation)}</p>`
+            ? `<p class="final-explanation">${evidenceText(explanation)}</p>`
             : ""
         }
       </div>
@@ -2092,10 +2130,13 @@ async function sampleVideoFrames(file) {
 
   function renderError(message) {
     lastAnalysisData = {
-      veredicto_final: "NO VERIFICABLE",
-      veredicto: "ERROR",
-      credibilidad: 0,
-      confianza: 0,
+      estado: "sin_acceso",
+      analizado: false,
+      compartir_habilitado: false,
+      veredicto_final: null,
+      veredicto: null,
+      credibilidad: null,
+      confianza: null,
       resumen: message || "No fue posible completar el análisis.",
       conclusion: message || "No fue posible completar el análisis."
     };
@@ -2107,6 +2148,7 @@ async function sampleVideoFrames(file) {
         <article class="card full">
           <h3>Detalle</h3>
           <p>${esc(message || "Error desconocido.")}</p>
+          <p>No se emitió un veredicto. Puedes consultar las <a href="/articles.html">investigaciones documentadas</a> o utilizar las herramientas de comprobación que no requieren IA.</p>
         </article>
       </div>
     `;
@@ -2514,6 +2556,7 @@ async function sampleVideoFrames(file) {
   };
 
   window.shareReport = async () => {
+    if (!lastAnalysisData || lastAnalysisData.estado === "sin_acceso" || lastAnalysisData.analizado === false || lastAnalysisData.compartir_habilitado === false) return;
     try {
       if (navigator.share) {
         await navigator.share({
