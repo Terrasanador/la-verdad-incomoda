@@ -40,7 +40,7 @@ test("sitemap promotes investigated claims while guides remain clearly separate"
   const renderer = fs.readFileSync(new URL("./article-render.js", import.meta.url), "utf8");
   for (const article of published) {
     assert.match(listing, new RegExp(`/articulos/${article.slug}`), `${article.slug} is missing from the static library`);
-    assert.equal(sitemap.includes(`/articulos/${article.slug}<`), Boolean(article.verdict || (editorial.includes(article) && article.indexable === true)), `${article.slug} has wrong sitemap eligibility`);
+    assert.equal(sitemap.includes(`/articulos/${article.slug}<`), Boolean(article.verdict || article.indexable === true), `${article.slug} has wrong sitemap eligibility`);
   }
   assert.match(listing, /Verificaciones documentadas/);
   assert.match(listing, /Guías prácticas/);
@@ -197,4 +197,32 @@ test("editor reads raw records after normal authentication and saving retains ve
   assert.equal(save.statusCode,200);
   assert.equal(stored.title,"Título corregido");
   for (const key of ["verdict","claim","indexable","socialSummary"]) assert.equal(stored[key],record[key]);
+});
+
+
+test("coordination exercise is published, source-backed, indexable and explicitly synthetic", () => {
+  const guide = published.find(article => article.slug === "bots-coordinacion-y-repeticion");
+  assert.ok(guide);
+  assert.equal(guide.indexable, true);
+  assert.match(guide.content, /ocho registros de cinco cuentas simuladas/);
+  assert.match(guide.content, /dos vínculos repetidos/);
+  assert.match(guide.content, /tercer vínculo repetido/);
+  assert.match(guide.content, /No demuestran que las cuentas sean bots/);
+  assert.ok(guide.sources.includes("https://doi.org/10.1609/icwsm.v15i1.18075"));
+  let rendered = "";
+  const res = {setHeader(){}, end(body){rendered=body;}};
+  renderArticle({url:"/articulos/"+guide.slug},res);
+  assert.equal(res.statusCode,200);
+  assert.match(rendered,/name="robots" content="index,follow/);
+  assert.doesNotMatch(rendered,/pagead2\.googlesyndication\.com/);
+});
+
+test("homepage prioritizes verification and renders a real reproducible example", () => {
+  const home = fs.readFileSync(new URL("./index.html", import.meta.url),"utf8");
+  assert.ok(home.indexOf('id="newsInput"') < home.indexOf('id="analyzeButton"'));
+  assert.ok(home.indexOf('id="analyzeButton"') < home.indexOf('id="caso-demostrado"'));
+  assert.match(home,/Caso de prueba del detector realizado el 13 de diciembre de 2026/);
+  assert.match(home,/function evidenceText\(value\)/);
+  assert.match(home,/page_location: window.location.origin \+ window.location.pathname/);
+  assert.doesNotMatch(home,/page_location: window.location.href/);
 });
