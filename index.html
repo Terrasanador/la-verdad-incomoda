@@ -589,8 +589,6 @@
   let lastAnalysisData = null;
   let voiceConversationState = "idle";
   let pendingVoiceCallback = null;
-  let welcomePending = false;
-  let welcomeHasPlayed = false;
 
 
   let selectedFiles = [];
@@ -881,67 +879,6 @@
     }
 
     startVoiceRecognition();
-  }
-
-  function playWelcomeAndThenListen() {
-    if (welcomeHasPlayed) return;
-
-    welcomeHasPlayed = true;
-    welcomePending = false;
-    voiceModeEnabled = true;
-
-    if (!("speechSynthesis" in window)) {
-      startVoiceRecognition();
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(welcomeMessage());
-    utterance.lang = selectedSpeechLanguage();
-    utterance.rate = 0.92;
-    utterance.pitch = 1;
-
-    utterance.onstart = () => {
-      voiceStatus.textContent = "Reproduciendo bienvenida breve.";
-    };
-
-    utterance.onend = () => {
-      voiceStatus.textContent = "Micrófono activo. Haz tu pregunta.";
-      setTimeout(() => startVoiceRecognition(), 700);
-    };
-
-    utterance.onerror = () => {
-      voiceStatus.textContent = "Micrófono activo. Haz tu pregunta.";
-      setTimeout(() => startVoiceRecognition(), 700);
-    };
-
-    window.speechSynthesis.resume();
-    window.speechSynthesis.speak(utterance);
-  }
-
-  function scheduleWelcome() {
-    welcomePending = true;
-
-    const tryPlay = () => {
-      if (!welcomePending || welcomeHasPlayed) return;
-      playWelcomeAndThenListen();
-    };
-
-    // Conserva el comportamiento anterior que sí reproducía la bienvenida.
-    setTimeout(tryPlay, 700);
-
-    // Respaldo para navegadores que requieren el primer toque.
-    const firstInteraction = () => {
-      tryPlay();
-      window.removeEventListener("pointerdown", firstInteraction);
-      window.removeEventListener("keydown", firstInteraction);
-      window.removeEventListener("touchstart", firstInteraction);
-    };
-
-    window.addEventListener("pointerdown", firstInteraction, { once: true });
-    window.addEventListener("keydown", firstInteraction, { once: true });
-    window.addEventListener("touchstart", firstInteraction, { once: true });
   }
 
   function safeUrl(value) {
@@ -2478,7 +2415,8 @@ async function sampleVideoFrames(file) {
   });
 
 
-  scheduleWelcome();
+  // El micrófono y la lectura se activan únicamente cuando el usuario pulsa Preguntar por voz.
+  // Evita solicitar permisos o reproducir audio involuntariamente al abrir la página.
 
   analyzeButton.addEventListener("click", () => analyze());
   voiceInputButton.addEventListener("click", activateVoiceMode);

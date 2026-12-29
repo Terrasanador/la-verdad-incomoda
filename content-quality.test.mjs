@@ -277,3 +277,10 @@ test("only public text and manifest assets are published, not repository instruc
   for (const x of ["robots.txt","ads.txt","llms.txt","site.webmanifest"]) assert.ok(publicAssets.includes(x));
   assert.ok(!publicAssets.includes("*.txt")&&!publicAssets.includes("*.json"));
 });
+
+test("voice interface asks for microphone only on deliberate interaction", () => {
+  const html = fs.readFileSync(new URL("./index.html",import.meta.url),"utf8");
+  assert.doesNotMatch(html, /scheduleWelcome\(|playWelcomeAndThenListen\(/);
+  assert.match(html,/voiceInputButton\.addEventListener\("click", activateVoiceMode\)/);
+  assert.match(html,/function activateVoiceMode\(\)[\s\S]*?startVoiceRecognition\(\)/);
+});
