@@ -72,10 +72,10 @@ function articleHtml(article) {
   const shouldIndex = isFactCheck || article.indexable === true;
   const shareNoun = isFactCheck ? "verificación" : "publicación";
   const published = new Date(article.publishedAt || article.updatedAt).toLocaleDateString("es-MX", {
-    year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
+    year: "numeric", month: "long", day: "numeric", timeZone: "America/Mexico_City"
   });
   const modified = new Date(article.updatedAt || article.publishedAt).toLocaleDateString("es-MX", {
-    year: "numeric", month: "long", day: "numeric", timeZone: "UTC"
+    year: "numeric", month: "long", day: "numeric", timeZone: "America/Mexico_City"
   });
   const editorialTeam = EDITORIAL_TEAM;
   const readingMinutes = Math.max(1, Math.ceil(String(article.content || "").trim().split(/\s+/).length / 220));

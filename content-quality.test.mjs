@@ -14,7 +14,7 @@ const published = [...base, ...editorial].filter(article => article.status === "
 const words = value => (String(value || "").match(/[\p{L}\p{N}]+/gu) || []).length;
 
 test("every published article has substantive, sourced editorial content", () => {
-  assert.equal(published.length, 43);
+  assert.ok(published.length >= 45);
   for (const article of published) {
     const full = [article.content, expansions[article.slug], deepening[article.slug]].filter(Boolean).join("\n\n");
     assert.ok(words(full) >= 500, `${article.slug} has fewer than 500 words`);
@@ -225,4 +225,27 @@ test("homepage prioritizes verification and renders a real reproducible example"
   assert.match(home,/function evidenceText\(value\)/);
   assert.match(home,/page_location: window.location.origin \+ window.location.pathname/);
   assert.doesNotMatch(home,/page_location: window.location.href/);
+});
+
+
+test("December verification and enhanced guides are canonical, crawlable, and linked", async () => {
+  const checks = [
+    ["cierto-salario-minimo-2027-aumentos-dos-zonas", "10,588.65"],
+    ["cierto-inflacion-diciembre-2026-primera-quincena-4-68", "149.754"],
+    ["encuestas-que-dicen-y-que-no-demuestran", "52.5%"],
+    ["detectar-imagenes-generadas-inteligencia-artificial", "cuatro archivos"]
+  ];
+  const home = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  const listing = fs.readFileSync(new URL("./articles.html", import.meta.url), "utf8");
+  const xml = fs.readFileSync(new URL("./sitemap.xml", import.meta.url), "utf8");
+  for (const [slug, phrase] of checks) {
+    const article = published.find(a => a.slug === slug); assert.ok(article?.indexable);
+    let rendered=""; const res = {setHeader(){}, end(body){rendered=body;}};
+    renderArticle({url:"/articulos/"+slug},res); assert.equal(res.statusCode,200);
+    assert.ok(rendered.includes(phrase)); assert.match(rendered,/name="robots" content="index,follow/);
+    assert.ok(rendered.includes('rel="canonical" href="https://www.laverdadincomoda.mx/articulos/'+slug+'"'));
+    assert.ok(home.includes('/articulos/'+slug)); assert.ok(listing.includes('/articulos/'+slug));
+    assert.ok(xml.includes('/articulos/'+slug+'<'));
+    if(!article.verdict) assert.doesNotMatch(rendered,/pagead2\.googlesyndication\.com/);
+  }
 });

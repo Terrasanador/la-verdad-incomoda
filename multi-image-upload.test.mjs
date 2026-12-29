@@ -24,13 +24,18 @@ for (const [name, html] of [['index.html', index], ['index-final.html', indexFin
   });
 
   test(`${name} moves original investigations below the analyzer and results`, () => {
-    assert.match(html, /result\.insertAdjacentElement\("afterend", editorialHome\)/);
+    if (name === "index.html") {
+      assert.ok(html.indexOf('id="result"') > -1 && html.indexOf('id="result"') < html.indexOf('<section class="editorial-home"><h2>Investigaciones originales'));
+    } else assert.match(html, /result\.insertAdjacentElement\("afterend", editorialHome\)/);
   });
 
   test(`${name} keeps the research question and analyze button above attachments`, () => {
     assert.match(html, /Primero escribe qué necesitas investigar/);
     assert.match(html, /<textarea id="newsInput"[^>]*placeholder="[^"]+"/);
-    assert.match(html, /insertBefore\(analyzeButton, dropZone\)/);
+    if (name === "index.html") {
+      const question = html.indexOf('id="newsInput"'); const analyzeButton = html.indexOf('id="analyzeButton"'); const dropZone = html.indexOf('id="dropZone"');
+      assert.ok(question > -1 && question < analyzeButton && analyzeButton < dropZone);
+    } else assert.match(html, /insertBefore\(analyzeButton, dropZone\)/);
   });
 }
 
