@@ -249,3 +249,31 @@ test("December verification and enhanced guides are canonical, crawlable, and li
     if(!article.verdict) assert.doesNotMatch(rendered,/pagead2\.googlesyndication\.com/);
   }
 });
+
+test("mobile homepage retains the primary action, keeps only three featured stories and groups optional resources", () => {
+  const html = fs.readFileSync(new URL("./index.html",import.meta.url),"utf8");
+  assert.equal((html.match(/class="editorial-card" href=/g)||[]).length,3);
+  assert.match(html, /<details class="extras" id="herramientas"><summary>Herramientas y guías prácticas/);
+  assert.ok(html.indexOf('id="analyzeButton"')<html.indexOf('id="dropZone"'));
+  assert.ok(html.indexOf('id="dropZone"')<html.indexOf('id="voiceInputButton"'));
+  assert.match(html, /Ver todas las investigaciones y guías/);
+  assert.match(html, /<nav aria-label="Información del sitio">/);
+  assert.match(html, /<a href="\/transparencia.html">Transparencia/);
+  assert.match(html, /<a href="\/privacidad.html">Privacidad/);
+});
+
+test("archive provides meaningful type filters and accessible search, including static fallback", () => {
+  const html = fs.readFileSync(new URL("./articles.html",import.meta.url),"utf8");
+  for (const kind of ["all","checks","guides"]) assert.match(html,new RegExp('data-filter="'+kind+'"'));
+  assert.match(html,/\[hidden\]\{display:none!important\}/);
+  assert.match(html,/type="search" aria-label="Buscar publicaciones"/);
+  assert.match(html,/card\.dataset\.kind===filter/);
+  assert.match(html,/role="status" aria-live="polite"/);
+});
+
+test("only public text and manifest assets are published, not repository instructions or intermediate editorial datasets", () => {
+  const v = readJson("./vercel.json");
+  const publicAssets = v.builds.filter(b => b.use === "@vercel/static").map(b => b.src);
+  for (const x of ["robots.txt","ads.txt","llms.txt","site.webmanifest"]) assert.ok(publicAssets.includes(x));
+  assert.ok(!publicAssets.includes("*.txt")&&!publicAssets.includes("*.json"));
+});

@@ -30,7 +30,7 @@
       "use": "@vercel/static"
     },
     {
-      "src": "*.json",
+      "src": "site.webmanifest",
       "use": "@vercel/static"
     },
     {
@@ -38,7 +38,15 @@
       "use": "@vercel/static"
     },
     {
-      "src": "*.txt",
+      "src": "robots.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "ads.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "llms.txt",
       "use": "@vercel/static"
     },
     {

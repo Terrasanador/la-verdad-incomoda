@@ -40,10 +40,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin" />
-  <meta name="description" content="La Verdad Incómoda: inteligencia artificial y evidencia digital para evaluar la credibilidad de información pública." />
+  <meta name="description" content="Verifica noticias, mensajes, enlaces e imágenes. Consulta la evidencia, las fuentes originales y las investigaciones de La Verdad Incómoda." />
   <meta name="google-site-verification" content="P4oNwMGIVTWvjSFaru4SvY2g75APX2bZn33WCUr3JyM" />
   <link rel="canonical" href="https://www.laverdadincomoda.mx/" />
-  <title>La Verdad Incómoda | IA + Evidencia Digital</title>
+  <title>La Verdad Incómoda | Verifica noticias y mensajes</title>
   <style>
     :root {
       --bg:#050506; --panel:#121216; --panel2:#19191f; --border:#373740;
@@ -316,30 +316,91 @@
       #analizador .analyze{min-height:54px}
     }
     .evidence-link{color:#a8d4ff;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+
+    /* Home: concise mobile-first workflow; optional material expands on demand. */
+    header{position:relative}
+    .nav{min-height:48px}
+    .site-links{justify-content:center;gap:18px;overflow:visible;flex-wrap:wrap}
+    .site-links a{padding:6px 0;color:#e9e9ef}
+    .header-share{font-size:12px;min-height:36px;padding:6px 12px;margin:3px auto 8px;width:auto}
+    .hero{margin:12px auto 15px}
+    .hero .subtitle{display:block;font-size:14px;margin-top:8px}
+    .hero .badge{display:none}
+    .workspace-intro{display:block;font-size:14px}
+    #newsInput{min-height:105px}
+    #analizador .analyze{min-height:54px;background:#ce2924;color:#fff}
+    #analizador .drop-zone{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:3px 10px;padding:12px;margin:12px 0 5px;border-radius:14px}
+    #analizador .drop-zone h3{font-size:15px;margin:0}
+    #analizador .drop-zone p{grid-column:1;font-size:12px}
+    #analizador .drop-zone .file-button{grid-column:2;grid-row:1/span 2;margin:0;padding:10px;border-radius:10px;cursor:pointer;white-space:normal;text-align:center}
+    #fileInput{display:block!important;position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .drop-zone:focus-within .file-button{outline:2px solid #a8d4ff;outline-offset:2px}
+    #analizador .drop-zone .selected-file{grid-column:1/-1;margin:6px 0 0}
+    #analizador .whatsapp-help{background:none;border:0;padding:2px 0;margin:5px 0;font-size:12px;color:#c8c8d2}
+    #analizador .whatsapp-help strong{display:inline;font-weight:700}
+    .voice-tools{display:flex;gap:8px;margin:6px 0}
+    .voice-button,.speak-button{flex:1 1 170px;min-height:40px;padding:7px 10px;font-size:13px;width:auto}
+    .voice-status:empty{display:none}
+    body:not(:has(#result.visible)) .speak-button{display:none}
+    .growth-actions{margin:10px 0;gap:8px}
+    .growth-actions button{min-height:42px;padding:8px 14px;font-size:13px}
+    .mission-strip{padding:12px;font-size:14px;margin:12px auto}
+    .editorial-home{padding:18px;margin:18px 0}.editorial-home h2{font-size:23px}
+    .editorial-card small{display:block;line-height:1.45}
+    .editorial-card .read-more{color:#a8d4ff;font-size:12px;display:block;margin-top:8px}
+    .extras{max-width:none;margin:12px 0;padding:15px}
+    .extras .editorial-home{padding:12px;margin:10px 0;background:#111115;box-shadow:none}
+    .extras summary{font-size:16px;color:#eee}
+    .simple-note,.trust-home p{font-size:14px;color:#c8c8d2;line-height:1.55}
+    .trust-home{padding:18px;border:1px solid var(--border);border-radius:16px;margin-top:18px}
+    .trust-home h2{font-size:20px;margin-bottom:6px}
+    .trust-home .editorial-actions{margin-top:12px}
+    footer{color:#aaa;padding:18px}
+    footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin-bottom:12px}
+    footer a{color:#b8d5ff;line-height:1.5}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a8d4ff;outline-offset:3px}
+    @media(max-width:700px){
+      .hero{margin:8px 0 10px}.hero .subtitle{font-size:12px;line-height:1.35}
+      .site-links{gap:14px;padding:2px 8px}.site-links a{font-size:12px}
+      .workspace-intro{font-size:12px;margin-bottom:5px}
+      #newsInput{min-height:82px}.workspace h2{font-size:20px}
+      #analizador .drop-zone{padding:9px;grid-template-columns:minmax(0,1fr) minmax(90px,auto)}
+      #analizador .drop-zone .file-button{font-size:12px}
+      .voice-button,.speak-button{flex:1 1 125px;min-height:40px}
+      .editorial-card{padding:14px}
+      .trust-home,.editorial-home,.extras{padding:14px}
+    }
   </style>
 
 </head><body><header>
   <div class="nav"><div class="brand">LA VERDAD <span>INCÓMODA</span></div><div class="status">IA + Evidencia Digital</div></div>
-  <nav class="site-links" aria-label="Navegación editorial"><a href="/articles.html">Artículos</a><a href="/metodologia.html">Metodología</a><a href="/estandares-editoriales.html">Estándares</a><a href="/politica-editorial.html">Política editorial</a><a href="/transparencia.html">Transparencia</a><a href="/correcciones.html">Correcciones</a><a href="/autores.html">Autores</a><a href="/quienes-somos.html">Quiénes somos</a><a href="/contacto.html">Contacto</a><a href="#donativos">Donativos</a></nav>
+  <nav class="site-links" aria-label="Navegación principal"><a href="#analizador">Verificar</a><a href="/articles.html">Investigaciones</a><a href="/metodologia.html">Cómo funciona</a></nav>
   <button class="header-share" id="pageShareButton" type="button" onclick="sharePage(this)" aria-label="Compartir La Verdad Incómoda" aria-live="polite"><span aria-hidden="true">↗</span><span>COMPARTIR ESTA PÁGINA</span></button></header><main>
   <section class="hero">
-    <div class="badge">INTELIGENCIA ARTIFICIAL + EVIDENCIA DIGITAL</div>
+    <div class="badge">VERIFICA ANTES DE COMPARTIR</div>
     <h1>No creas. <span>Comprueba.</span></h1>
-    <p class="subtitle">Detector de desinformación digital: examina afirmaciones, noticias, enlaces, imágenes, audios y documentos; contrasta fuentes y busca señales de manipulación, automatización y amplificación coordinada.</p>
+    <p class="subtitle">¿Es cierto lo que recibiste? Compruébalo con fuentes y evidencia.</p>
   </section>
   <section class="workspace" id="analizador">
     <h2>¿Qué quieres verificar?</h2>
-    <p class="workspace-intro">Primero escribe qué necesitas investigar. Después puedes añadir hasta 10 imágenes como evidencia para compararlas.</p>
+    <p class="workspace-intro">Primero escribe qué necesitas investigar o pega el enlace. También puedes adjuntar un archivo.</p>
 
-    <textarea id="newsInput" aria-label="Afirmación, pregunta o enlace para verificar" aria-describedby="inputPrivacyNote" placeholder="Escribe qué necesitas investigar. Ejemplo: ¿Es verdadera esta afirmación? ¿Qué fuentes la respaldan y hay indicios verificables de difusión coordinada?"></textarea>
-    <p id="inputPrivacyNote" style="font-size:12px;color:var(--muted);line-height:1.4;margin:6px 0">No incluyas contraseñas ni datos privados innecesarios. <a href="/privacidad.html">Cómo se procesa tu consulta</a>.</p>
+    <textarea id="newsInput" aria-label="Afirmación, pregunta o enlace para verificar" aria-describedby="inputPrivacyNote" placeholder="Pega aquí la noticia, el mensaje o el enlace que quieras verificar."></textarea>
+    <p id="inputPrivacyNote" style="font-size:12px;color:var(--muted);line-height:1.4;margin:6px 0">No incluyas datos privados. <a href="/privacidad.html">Privacidad</a>.</p>
     <div class="mode-row">
       <button class="mode active" type="button" data-mode="rapido"><strong>⚡ Análisis rápido</strong><small>Evaluación breve con fuentes.</small></button>
       <button class="mode" type="button" data-mode="profundo"><strong>🔎 Investigación profunda</strong><small>Mayor contraste y detalle.</small></button>
     </div>
-    <button class="analyze" id="analyzeButton" type="button">ANALIZAR CREDIBILIDAD</button>
+    <button class="analyze" id="analyzeButton" type="button">VERIFICAR AHORA</button>
     <div class="progress" id="progress"><div class="progress-label" id="progressLabel">Preparando…</div><div class="track"><div class="bar" id="progressBar"></div></div></div>
-    <div class="whatsapp-help"><strong>¿Te llegó por WhatsApp?</strong>Copia y pega el mensaje o enlace. Si recibiste una imagen, audio o video, adjúntalo abajo.</div>
+    <div class="drop-zone" id="dropZone">
+      <h3>Adjunta evidencia (opcional)</h3>
+      <p>Hasta 10 imágenes, o un audio, video o documento de máximo 3 MB.</p>
+      <label class="file-button" for="fileInput">📎 Elegir archivo</label>
+      <input id="fileInput" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.mp3,.m4a,.wav,.flac,.ogg,.mp4,.webm,.pdf,.txt,.md,.csv,.tsv,.doc,.docx,.xls,.xlsx,.ppt,.pptx" />
+      <div class="selected-file" id="selectedFile"><div class="file-list" id="fileList"></div><button id="removeFile" type="button">Quitar todo</button></div>
+    </div>
+    <p class="whatsapp-help"><strong>¿Te llegó por WhatsApp?</strong> Pega el mensaje o adjunta una captura.</p>
     <div class="voice-tools" aria-label="Herramientas de accesibilidad por voz">
       <button class="voice-button" id="voiceInputButton" type="button" aria-pressed="false">
         <span aria-hidden="true">🎙️</span>
@@ -355,40 +416,28 @@
         <span aria-hidden="true">🔇</span> Detener lectura
       </button>
       <p class="voice-status" id="voiceStatus" aria-live="polite">
-        Pulsa el micrófono para hablar. También puedes pegar un enlace, copiar una noticia o subir una imagen o documento.
+
       </p>
     </div>
-    <div class="platforms"><span>Facebook</span><span>TikTok</span><span>YouTube</span><span>Instagram</span><span>X</span><span>Threads</span><span>Páginas web</span></div>
-    <div class="drop-zone" id="dropZone">
-      <h3>Arrastra hasta 10 imágenes aquí</h3>
-      <p>Puedes comparar hasta 10 imágenes en un mismo análisis. Se optimizan automáticamente antes de enviarse. Audio, video, PDF, Word, Excel, PowerPoint y texto: un archivo por análisis, máximo 3 MB.</p>
-      <label class="file-button" for="fileInput">Seleccionar imágenes o archivo</label>
-      <input id="fileInput" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.mp3,.m4a,.wav,.flac,.ogg,.mp4,.webm,.pdf,.txt,.md,.csv,.tsv,.doc,.docx,.xls,.xlsx,.ppt,.pptx" />
-      <div class="selected-file" id="selectedFile"><div class="file-list" id="fileList"></div><button id="removeFile" type="button">Quitar todo</button></div>
-    </div>
+
 
   </section>
 
   <section class="result" id="result" aria-live="polite"></section>
   <noscript><p style="margin:14px 0">El detector requiere JavaScript. Aun sin activarlo, puedes leer las <a href="/articles.html">investigaciones documentadas</a>, los ejercicios y la <a href="/metodologia.html">metodología de comprobación</a>.</p></noscript>
 
-  <div class="quick-how"><span>💬 Pregunta</span><span>🌐 Pega un enlace</span><span>📷 Imagen</span><span>🎧 Audio</span><span>📄 Documento</span></div>
-  <div class="mission-strip"><strong>LA VERDAD ES NUESTRO BIEN MÁS VALIOSO</strong><span>Porque sin información confiable no hay decisiones libres. Investigamos mentiras, noticias falsas, desinformación y amplificación sincronizada de narrativas con evidencia verificable.</span></div>
+  <div class="mission-strip"><strong>LA VERDAD ES NUESTRO BIEN MÁS VALIOSO</strong><span>Porque sin información confiable no hay decisiones libres.</span></div>
   
   <div class="growth-actions" aria-label="Acciones principales">
     <button class="verify-now" id="heroVerifyButton" type="button">🔎 VERIFICAR LO QUE RECIBÍ</button>
     <button class="whatsapp-share" id="heroWhatsAppButton" type="button">🟢 COMPARTIR POR WHATSAPP</button>
   </div>
   <button class="how-trigger" id="openHowModal" type="button"><strong>¿Cómo funciona?</strong><small>Ver explicación y ejemplo →</small></button>
-  <section class="editorial-home"><h2>Investigaciones originales</h2><p>Consulta cómo se comprobaron estas afirmaciones documentadas. Cada artículo presenta la pregunta central, los documentos consultados, el contexto y lo que todavía no puede concluirse.</p><div class="editorial-grid"><a class="editorial-card" href="/articulos/cierto-salario-minimo-2027-aumentos-dos-zonas"><strong>Salario mínimo 2027: el aumento de 10.5% es real, pero en la frontera norte será de 5%</strong><small>La resolución del DOF fija $348.12 diarios en la zona general y $462.91 en la frontera norte desde el 1 de enero de 2027. No establece un aumento de 10.5% para todos los sueldos.</small><small style="display:block;margin-top:6px;color:#b8b8c1">Publicado el 28 de diciembre de 2026</small></a><a class="editorial-card" href="/articulos/cierto-inflacion-diciembre-2026-primera-quincena-4-68"><strong>Inflación de diciembre de 2026: 4.68% anual no significa que los precios subieran 4.68% en quince días</strong><small>El INEGI informó un aumento quincenal de 1.02% y anual de 4.68% en los primeros quince días de diciembre; la canasta de consumo mínimo subió 4.97% anual.</small><small style="display:block;margin-top:6px;color:#b8b8c1">Publicado el 28 de diciembre de 2026</small></a><a class="editorial-card" href="/articulos/falso-recorte-cancelacion-jovenes-construyendo-futuro-2027"><strong>FALSO: Jóvenes Construyendo el Futuro no fue cancelado ni recortado nominalmente</strong><small>PEF 2027 publicado: 117.1 millones de pesos nominales más que en 2026, aunque menos que el proyecto inicial.</small></a><a class="editorial-card" href="/articulos/falso-reforma-nacionalidad-unica-quita-nacionalidad-voto-binacionales"><strong>FALSO: la reforma no quita nacionalidad ni voto a binacionales</strong><small>Desde 2028 condicionará solo candidaturas a Presidencia, gubernaturas y Jefatura de Gobierno de CDMX.</small></a><a class="editorial-card" href="/articulos/falso-ley-antimemes-carcel-satira-politica-dos-reformas"><strong>FALSO: no hay una sola ley que encarcele por memes políticos</strong><small>Dos reformas distintas fueron agrupadas bajo la etiqueta “Ley Antimemes”; ninguna prohíbe expresamente la sátira.</small></a><a class="editorial-card" href="/articulos/falso-22-millones-empleos-creados-mexico-2026"><strong>FALSO: 22.8 millones registrados no son empleos creados</strong><small>El IMSS reportó 281,397 puestos creados en 2026 hasta agosto; algunos encabezados transformaron el total acumulado en creación.</small></a><a class="editorial-card" href="/articulos/cierto-mexico-segundo-crecimiento-trimestral-g20-2026"><strong>CIERTO: México fue segundo del G20 en crecimiento trimestral</strong><small>El PIB avanzó 1.4% en el segundo trimestre; el puesto no corresponde a la comparación anual.</small></a><a class="editorial-card" href="/articulos/no-verificable-infografia-votomx-gubernaturas-2027"><strong>NO VERIFICABLE: la repetición de una gráfica no autentica la encuesta</strong><small>No localizamos el informe original, cuestionario ni documentación suficiente para auditar la medición atribuida a VotoMx.</small></a><a class="editorial-card" href="/articulos/enganoso-millon-trabajadores-plataformas-seguridad-social-integral-2026"><strong>ENGAÑOSO: un millón de registros no son un millón de personas con cobertura integral</strong><small>La suma semestral repite registros mensuales; en agosto, 199,454 trabajadores accedieron a todos los seguros del IMSS.</small></a><a class="editorial-card" href="/articulos/cierto-41-4-por-ciento-hogares-programas-gobierno-2025"><strong>CIERTO: 41.4% de los hogares recibió ingresos de programas</strong><small>Incluye programas federales o estatales y cuenta hogares, no personas beneficiarias.</small></a><a class="editorial-card" href="/articulos/enganoso-cobertura-salud-86-6-afiliacion-2025"><strong>ENGAÑOSO: 86.6% no prueba un aumento comparable en cobertura</strong><small>El indicador amplio de acceso de 2025 no se puede comparar con la afiliación de 2020; esa afiliación bajó a 72.5%.</small></a><a class="editorial-card" href="/articulos/falso-estados-unidos-robo-petroleo-ductos-demanda-mexico-cij"><strong>FALSO: no hubo robo de petróleo por ductos ni demanda por 15,000 millones</strong><small>La Corte no registra el caso; la conferencia y los decomisos citados no respaldan la historia viral.</small></a><a class="editorial-card" href="/articulos/falso-pemex-no-necesitaria-apoyo-hacienda-2027"><strong>FALSO: Pemex aún requiere apoyo de Hacienda en 2027</strong><small>El paquete económico propone una transferencia federal de 81,100 millones de pesos; el apoyo disminuye, pero no desaparece.</small></a><a class="editorial-card" href="/articulos/falso-alerta-celular-nacional-debuto-simulacro-2026"><strong>FALSO: la alerta nacional por celular no debutó en 2026</strong><small>La SSPC anunció el primer alertamiento para el simulacro de 2025; el ejercicio de 2026 fue el primero celebrado en sábado.</small></a><a class="editorial-card" href="/articulos/parcial-59-millones-litros-presunto-huachicol-guanajuato"><strong>PARCIAL: 59 millones de litros asegurados en Guanajuato</strong><small>El volumen es aproximado y todavía faltan peritajes sobre la procedencia y legalidad del producto.</small></a><a class="editorial-card" href="/articulos/falso-morena-duplico-deuda-siete-anos-proyeccion-2027"><strong>FALSA: la deuda no se duplicó en siete años</strong><small>La cifra de 21.66 billones es una proyección para 2027; el saldo observado en julio de 2026 era de 19.22 billones.</small></a><a class="editorial-card" href="/articulos/parcial-conanp-16-2-pesos-por-hectarea-presupuesto-2027"><strong>PARCIAL: el presupuesto 2027 de la Conanp, de 16.2 a 18.16 pesos por hectárea</strong><small>16.2 en la propuesta de septiembre; 18.16 según el dictamen de la Cámara. Son promedios, no asignaciones por hectárea.</small></a></div><div class="editorial-actions"><a href="#analizador">Usar el analizador</a><a href="/articles.html">Ver 25 verificaciones y 20 guías</a><a href="/metodologia.html">Conocer la metodología</a><a href="/preguntas-frecuentes.html">Preguntas frecuentes</a></div></section>
+  <section class="editorial-home"><h2>Investigaciones originales</h2><p>Noticias recientes comprobadas con documentos y fuentes.</p><div class="editorial-grid"><a class="editorial-card" href="/articulos/cierto-salario-minimo-2027-aumentos-dos-zonas"><strong>Salario mínimo 2027: ¿a quién aplica el aumento?</strong><small>El nuevo salario mínimo es de $348.12 diarios en la zona general.</small><span class="read-more">Leer verificación →</span></a><a class="editorial-card" href="/articulos/cierto-inflacion-diciembre-2026-primera-quincena-4-68"><strong>Inflación de diciembre: ¿qué significa el 4.68%?</strong><small>El 4.68% es la variación anual, no el aumento de una quincena.</small><span class="read-more">Leer verificación →</span></a><a class="editorial-card" href="/articulos/falso-recorte-cancelacion-jovenes-construyendo-futuro-2027"><strong>Jóvenes Construyendo el Futuro: ¿se canceló?</strong><small>Contrastamos el presupuesto aprobado y los avisos de inscripción.</small><span class="read-more">Leer verificación →</span></a></div><div class="editorial-actions"><a href="/articles.html">Ver todas las investigaciones y guías →</a></div></section>
 
+  <details class="extras" id="herramientas"><summary>Herramientas y guías prácticas</summary>
   <section class="editorial-home" aria-labelledby="talleres-verificacion"><h2 id="talleres-verificacion">Comprueba la evidencia tú mismo</h2><p>Seis guías con ejercicios paso a paso. Puedes leerlas sin usar el detector ni crear una cuenta.</p><ul style="margin:12px 0 0;padding-left:22px;line-height:1.65"><li><a href="/articulos/como-verificar-estadisticas-virales">Comprueba si bajaron los precios o solo la inflación</a></li><li><a href="/articulos/graficas-enganosas-como-detectarlas">Rehaz una gráfica cuyo eje exagera la diferencia</a></li><li><a href="/articulos/fuentes-independientes-replicas-misma-noticia">Rastrea qué enlaces repiten la misma fuente</a></li><li><a href="/articulos/bots-coordinacion-y-repeticion">Investiga la amplificación sincronizada con un ejercicio de ocho publicaciones</a></li><li><a href="/articulos/encuestas-que-dicen-y-que-no-demuestran">Recalcula una encuesta incluyendo y excluyendo a los indecisos</a></li><li><a href="/articulos/detectar-imagenes-generadas-inteligencia-artificial">Distingue una credencial de procedencia válida de una etiqueta sin validar</a></li></ul></section>
-  <section class="editorial-home" aria-labelledby="caso-demostrado">
-    <h2 id="caso-demostrado">Una verificación que puedes reproducir</h2>
-    <p><strong>Afirmación de prueba:</strong> «México está en Europa». <strong>Resultado del detector, 13 de diciembre de 2026:</strong> FALSA. El análisis identificó a México en América del Norte y citó al INEGI. Esta prueba documenta el funcionamiento con una afirmación sencilla; no mide la precisión general del sistema.</p>
-    <p><strong>Compruébalo tú mismo:</strong> abre la <a href="https://cuentame.inegi.org.mx/explora/geografia/ubicacion/">ficha geográfica del INEGI</a> y localiza el territorio en el mapa. Contrasta también su <a href="https://cuentame.inegi.org.mx/explora/geografia/division_territorial/">división territorial</a>. Ambos recursos pertenecen al mismo organismo; no se cuentan como corroboraciones independientes. No hace falta ejecutar el detector para seguir esta comprobación.</p>
-    <p>El resultado contradice la afirmación geográfica; no demuestra que quien la escribió haya querido engañar. Las estimaciones de credibilidad y confianza del analizador son orientativas, no probabilidades calibradas de verdad o mentira.</p>
-  </section>
+  <p id="caso-demostrado" class="simple-note">¿Quieres ver un ejemplo real? Abre «Cómo funciona»: incluye la comprobación de una afirmación geográfica y sus fuentes.</p>
   <section class="editorial-home" aria-labelledby="comparador-cifras">
     <h2 id="comparador-cifras">Comprueba un cambio porcentual sin inteligencia artificial</h2>
     <p>Cuando un titular compara dos porcentajes, comprueba si confunde puntos porcentuales con variación relativa. Introduce los valores inicial y final de un mismo indicador. La herramienta calcula ambas medidas en tu dispositivo, sin enviar datos ni consumir créditos de IA.</p>
@@ -403,7 +452,7 @@
     <p><strong>Cómo comprobarlo:</strong> resta el valor inicial del final para obtener puntos porcentuales. Divide esa diferencia entre el valor inicial y multiplica por 100 para obtener la variación relativa. Si el valor inicial es cero, esa variación relativa no está definida.</p>
     <p>Antes de interpretar el resultado, verifica que ambos valores correspondan al mismo indicador, población, unidad y periodo comparable. El cálculo no demuestra por sí solo que los datos sean auténticos ni que exista intención de engañar.</p>
     <p><a href="/articulos/como-verificar-estadisticas-virales">Consulta el taller de verificación de estadísticas y sus fuentes.</a></p>
-  </section>
+  </section></details>
   <script>
   (() => {
     const form=document.getElementById("percentageCheck");
@@ -420,13 +469,10 @@
     });
   })();
   </script>
-  <section aria-label="Alcance y límites del detector" style="max-width:980px;margin:26px auto;padding:22px;border:1px solid #444;border-radius:14px;background:#111115"><h2 style="margin:0 0 12px">Qué detecta y qué no puede demostrar automáticamente</h2><p style="max-width:850px;margin:12px auto 0;color:#ddd;line-height:1.6">Una coincidencia, una publicación repetida o una cuenta automatizada no prueban por sí solas una mentira ni una campaña organizada. El análisis distingue evidencia confirmada, indicios e información insuficiente; no atribuye responsables sin pruebas.</p><p style="line-height:1.7">La herramienta ayuda a examinar afirmaciones comprobables, localizar fuentes originales, contrastar datos y señalar patrones compatibles con contenido manipulado o amplificación sincronizada. Una granja de bots o una operación coordinada requieren evidencia adicional sobre cuentas, actividad, tiempos y vínculos; el resultado automatizado es orientativo y no constituye una atribución definitiva.</p><p style="line-height:1.7">Si una plataforma restringe el acceso a sus publicaciones o no hay evidencia suficiente, se debe informar la limitación en lugar de fabricar un veredicto. Las verificaciones documentadas se publican por separado con fuentes y metodología.</p><p><a href="/metodologia.html" style="color:#9bc8ff">Consultar metodología</a> · <a href="/articles.html" style="color:#9bc8ff">Examinar investigaciones publicadas</a> · <a href="/correcciones.html" style="color:#9bc8ff">Reportar errores</a></p></section>
-
-  <section class="standards-home"><h2>Qué aporta una verificación</h2><p>El resultado del analizador es una ayuda inicial; las publicaciones editoriales constituyen el archivo permanente del proyecto. Para evitar conclusiones fabricadas por repetición, se rastrea la fuente matriz de cada dato y se comprueba si varias notas proceden del mismo comunicado, cable o video. Una noticia periodística acredita que un medio hizo una afirmación, pero la veracidad depende de los documentos y registros que la sostienen.</p><div class="standards-grid"><article class="standard-card"><h3>Fuentes primarias</h3><p>Se consultan leyes, resoluciones, bases de datos, informes metodológicos, transcripciones completas y documentos de las instituciones competentes. Una fuente oficial tampoco recibe veracidad automática: se revisan su alcance, fecha y método.</p></article><article class="standard-card"><h3>Contraste real</h3><p>Buscamos evidencia favorable y desfavorable. Las réplicas se agrupan para no presentar diez copias de una misma nota como diez comprobaciones independientes. Cuando falta una pieza decisiva, se declara sin rellenar el vacío.</p></article><article class="standard-card"><h3>Conclusión proporcional</h3><p>CIERTO, FALSO, PARCIAL, ENGAÑOSO y NO VERIFICABLE describen la evidencia disponible. La intención, el sesgo editorial, la coordinación y el uso de bots se evalúan por separado y solo se atribuyen cuando existen pruebas específicas.</p></article></div><p>Todos los artículos identifican autoría editorial, fecha, afirmación revisada, fuentes y procedimiento de correcciones. La publicidad está separada de la selección de temas y no modifica los veredictos. Si una investigación cambia por evidencia nueva, la actualización debe quedar documentada públicamente.</p><div class="editorial-actions"><a href="/politica-editorial.html">Estándares editoriales</a><a href="/autores.html">Autoría y responsabilidad</a><a href="/correcciones.html">Solicitar una corrección</a></div></section>
-  <p class="disclaimer">La Verdad Incómoda ayuda a evaluar credibilidad con IA, evidencia digital y fuentes públicas. No sustituye el trabajo periodístico ni un peritaje profesional. Si no puede acceder al contenido, no inventa un resultado.</p>
+  <section class="trust-home" aria-label="Alcance y límites del detector"><h2>Verifica con confianza</h2><p>El análisis con IA es orientativo: consulta las fuentes y sus límites. Si falta evidencia, no damos por demostrada una afirmación.</p><div class="editorial-actions"><a href="/metodologia.html">Metodología</a><a href="/estandares-editoriales.html">Estándares</a><a href="/correcciones.html">Reportar un error</a></div></section>
 
 
-<section aria-label="Apoyo al proyecto editorial" style="max-width:980px;margin:36px auto;padding:16px"><h2>Cómo se sostiene este proyecto</h2><p>Las verificaciones publicadas pueden consultarse gratuitamente. Las aportaciones son voluntarias y no influyen en los resultados ni en los veredictos editoriales. Consulte nuestra <a href="/transparencia.html">política de financiamiento y transparencia</a>.</p><details class="donations-panel" id="donativos"><summary>DONATIVOS</summary><div class="donations-content"><p>Tu aportación voluntaria ayuda a mantener disponible esta herramienta de verificación y a fortalecer investigaciones independientes.</p><div class="donation-options"><a href="https://mpago.la/2FWAE9L" target="_blank" rel="noopener noreferrer">$10 MXN</a><a href="https://mpago.la/2XzWo2B" target="_blank" rel="noopener noreferrer">$40 MXN</a><a href="https://mpago.la/1Mq9xPt" target="_blank" rel="noopener noreferrer">$100 MXN</a><a href="https://mpago.la/22izEMi" target="_blank" rel="noopener noreferrer">$250 MXN</a><a href="https://mpago.la/1i2xwRG" target="_blank" rel="noopener noreferrer">$500 MXN</a><a href="https://mpago.la/1tiSYJZ" target="_blank" rel="noopener noreferrer">$1,000 MXN</a><a href="https://mpago.la/1K5WYyu" target="_blank" rel="noopener noreferrer">$2,500 MXN</a><a href="https://mpago.la/273YRuh" target="_blank" rel="noopener noreferrer">$5,000 MXN</a><a href="https://mpago.la/28jLtnD" target="_blank" rel="noopener noreferrer">$10,000 MXN</a></div><p>Aportación voluntaria · Pago seguro mediante Mercado Pago</p></div></details></section>
+<section aria-label="Apoyo al proyecto editorial" style="max-width:980px;margin:36px auto;padding:16px"><p class="simple-note">Acceso gratuito. Donativos voluntarios. <a href="/transparencia.html">Transparencia del proyecto</a>.</p><details class="donations-panel" id="donativos"><summary>DONATIVOS</summary><div class="donations-content"><p>Tu aportación voluntaria ayuda a mantener disponible esta herramienta de verificación y a fortalecer investigaciones independientes.</p><div class="donation-options"><a href="https://mpago.la/2FWAE9L" target="_blank" rel="noopener noreferrer">$10 MXN</a><a href="https://mpago.la/2XzWo2B" target="_blank" rel="noopener noreferrer">$40 MXN</a><a href="https://mpago.la/1Mq9xPt" target="_blank" rel="noopener noreferrer">$100 MXN</a><a href="https://mpago.la/22izEMi" target="_blank" rel="noopener noreferrer">$250 MXN</a><a href="https://mpago.la/1i2xwRG" target="_blank" rel="noopener noreferrer">$500 MXN</a><a href="https://mpago.la/1tiSYJZ" target="_blank" rel="noopener noreferrer">$1,000 MXN</a><a href="https://mpago.la/1K5WYyu" target="_blank" rel="noopener noreferrer">$2,500 MXN</a><a href="https://mpago.la/273YRuh" target="_blank" rel="noopener noreferrer">$5,000 MXN</a><a href="https://mpago.la/28jLtnD" target="_blank" rel="noopener noreferrer">$10,000 MXN</a></div><p>Aportación voluntaria · Pago seguro mediante Mercado Pago</p></div></details></section>
 </main>
 
 
@@ -492,7 +538,7 @@
     </div>
   </div></div>
 
-<footer>© 2026 La Verdad Incómoda · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a> · <a href="/contacto.html">Contacto</a> · <a href="/quienes-somos.html">Quiénes somos</a></footer><script>
+<footer><nav aria-label="Información del sitio"><a href="/quienes-somos.html">Quiénes somos</a><a href="/autores.html">Autoría</a><a href="/politica-editorial.html">Política editorial</a><a href="/transparencia.html">Transparencia</a><a href="/preguntas-frecuentes.html">Preguntas frecuentes</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a><a href="/contacto.html">Contacto</a></nav><p>© 2026 La Verdad Incómoda</p></footer><script>
   // Vercel Web Analytics + eventos de uso.
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);
